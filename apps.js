@@ -26,6 +26,27 @@
       path: 'todo/',
       icon: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/>',
     },
+    {
+      id: 'snippety',
+      name: 'Komendy',
+      desc: 'Komendy i snippety do kopiowania',
+      path: 'snippety/',
+      icon: '<path d="M4 17l6-6-6-6"/><path d="M12 19h8"/>',
+    },
+    {
+      id: 'kalkulator',
+      name: 'Kalkulator sieci',
+      desc: 'Maska, zakres hostów, podsieci',
+      path: 'kalkulator/',
+      icon: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+    },
+    {
+      id: 'checklisty',
+      name: 'Checklisty',
+      desc: 'Procedury z odhaczaniem i zdjęciami',
+      path: 'checklisty/',
+      icon: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+    },
   ];
 
   const HOME = {
