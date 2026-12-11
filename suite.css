@@ -74,3 +74,72 @@ dialog::backdrop{background:#0009;backdrop-filter:none}
 
 
 [hidden]{display:none!important}.registry-main .shadow-sm,.registry-main .shadow-lg{box-shadow:none!important}.registry-main .rounded-xl,.registry-main .rounded-2xl{border-radius:6px!important}.registry-rail{overflow-y:auto}.registry-rail nav a{white-space:nowrap}.registry-rail .rail-label{overflow:hidden;text-overflow:ellipsis}.registry-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}.registry-main>header h1{font-size:25px;font-weight:700;letter-spacing:0}.registry-main table th{background:var(--surface-muted)!important;color:var(--muted)!important;text-transform:none!important;letter-spacing:0!important}.registry-main table td{border-color:var(--border)!important}#hub-apps{z-index:30}#hub-apps>div{border-radius:6px!important}.registry-main input[type=search]{min-height:38px}:root[data-theme=dark] .bg-red-50{background:#452a2d!important}:root[data-theme=dark] .text-red-700{color:#ffb5b5!important}:root[data-theme=dark] .bg-emerald-50,:root[data-theme=dark] .bg-green-50{background:#203b30!important}:root[data-theme=dark] .text-emerald-600,:root[data-theme=dark] .text-green-700{color:#9de1b6!important}
+
+/* Shared motion system — short, calm transitions, without delaying interactions. */
+:root {
+  --motion-fast: 140ms;
+  --motion-normal: 220ms;
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+}
+@keyframes hub-reveal {
+  from { opacity:0; transform:translateY(7px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes hub-dialog-in {
+  from { opacity:0; transform:translateY(10px) scale(.985); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@keyframes hub-backdrop-in { from { opacity:0; } to { opacity:1; } }
+@keyframes hub-menu-in {
+  from { opacity:0; transform:translateY(-5px) scale(.98); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  /* No animation on table rows: filtering and pagination stay instant. */
+  [data-suite-main].registry-main { animation:hub-reveal var(--motion-normal) var(--motion-ease) both; }
+  .registry-rail nav a,.registry-rail button {
+    transition:background-color var(--motion-fast) ease,color var(--motion-fast) ease,box-shadow var(--motion-fast) ease;
+  }
+  .registry-rail nav a svg,.registry-rail button svg {
+    transition:transform var(--motion-fast) var(--motion-ease);
+  }
+  .registry-rail nav a:active svg,.registry-rail button:active svg { transform:scale(.88); }
+  .registry-rail nav a:hover svg,.registry-rail button:hover svg { color:var(--accent); }
+  #suiteTheme[aria-pressed=true] svg { transform:rotate(-18deg); }
+  .registry-main button, dialog button,#hub-apps button {
+    transition:background-color var(--motion-fast) ease,color var(--motion-fast) ease,border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease);
+  }
+  .registry-main button:not(:disabled):active,dialog button:not(:disabled):active,#hub-apps button:active { transform:scale(.97); }
+  .registry-main input,.registry-main select,.registry-main textarea,dialog input,dialog select,dialog textarea {
+    transition:border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease,background-color var(--motion-fast) ease;
+  }
+  dialog[open] { animation:hub-dialog-in var(--motion-normal) var(--motion-ease) both; }
+  dialog[open]::backdrop { animation:hub-backdrop-in 160ms ease both; }
+  #hub-apps>div:not(.hidden) { animation:hub-menu-in 180ms var(--motion-ease) both; transform-origin:top right; }
+  #hub-apps>div a { transition:background-color var(--motion-fast) ease,color var(--motion-fast) ease; }
+  #apps>a { transition:transform 180ms var(--motion-ease),border-color 180ms ease,background-color 180ms ease; }
+  @media (hover:hover) {
+    #apps>a:hover { transform:translateY(-3px); border-color:var(--accent)!important; }
+  }
+  #apps>a:active { transform:scale(.985); }
+  #cfgModal:not(.hidden) { animation:hub-reveal var(--motion-normal) var(--motion-ease) both; }
+  .registry-main [role=progressbar]>div { transition:width 300ms var(--motion-ease); }
+}
+/* Same-origin cross-document navigation: keep the shared sidebar stable.
+   Browsers without View Transitions retain the simple reveal animation. */
+@view-transition { navigation:auto; }
+@supports (view-transition-name: hub-rail) {
+  .registry-rail { view-transition-name:hub-rail; }
+  .registry-footer { view-transition-name:hub-footer; }
+  ::view-transition-group(hub-rail),::view-transition-group(hub-footer) { animation-duration:0s; }
+  ::view-transition-old(hub-rail),::view-transition-old(hub-footer) { animation:none; opacity:0; }
+  ::view-transition-new(hub-rail),::view-transition-new(hub-footer) { animation:none; opacity:1; }
+  ::view-transition-old(root) { animation:hub-backdrop-in 140ms ease reverse both; }
+  ::view-transition-new(root) { animation:hub-backdrop-in 220ms ease both; }
+  ::view-transition-group(root) { animation-duration:220ms; }
+}
+@media (prefers-reduced-motion:reduce) {
+  @view-transition { navigation:none; }
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none!important; }
+}
